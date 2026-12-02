@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>A Letter For You 💌</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cinzel:wght@500;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Floating Canvas Background (Stars, Fireflies, Petals) -->
+  <canvas id="ambient-canvas"></canvas>
+
+  <!-- Ambient Sound Controls -->
+  <div class="audio-control-bar" id="audio-bar">
+    <button id="toggle-sound-btn" class="icon-btn" title="Toggle Sound">
+      <span id="sound-icon">🎵</span>
+      <span id="sound-status">Sound ON</span>
+    </button>
+  </div>
+
+  <main class="main-wrapper">
+    <!-- Screen 1: The Sealed Envelope Intro -->
+    <section id="seal-screen" class="screen-view active">
+      <div class="envelope-container">
+        <div class="envelope-glow"></div>
+        <div class="envelope-card">
+          <div class="wax-seal" id="open-envelope-btn" role="button" tabindex="0">
+            <div class="seal-inner">
+              <span class="seal-heart">❤</span>
+            </div>
+            <div class="seal-ring"></div>
+          </div>
+          <p class="envelope-to" id="envelope-to-text">For Someone Special</p>
+          <p class="envelope-hint">Click the heart seal to open</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen 2: The Darkened Typewriter Letter -->
+    <section id="letter-screen" class="screen-view hidden">
+      <div class="letter-container">
+        <div class="letter-paper">
+          <div class="paper-texture"></div>
+          
+          <header class="letter-header">
+            <span class="letter-date" id="letter-date">November 29, 2026</span>
+            <h2 class="letter-salutation" id="letter-salutation">Dear [Her Name],</h2>
+          </header>
+
+          <article class="letter-body">
+            <div id="typewriter-content" class="typewriter-text"></div>
+            <span class="cursor" id="typewriter-cursor">|</span>
+          </article>
+
+          <footer class="letter-footer" id="letter-footer">
+            <p class="letter-signoff" id="letter-signoff">Forever yours,</p>
+            <p class="letter-sender" id="letter-sender">[Your Name]</p>
+          </footer>
+
+          <!-- Interactive Question Section (Revealed after typing finishes) -->
+          <div class="confession-choice-box" id="choice-box">
+            <div class="divider-line">
+              <span class="divider-icon">❦</span>
+            </div>
+            <h3 class="confession-question" id="confession-question">Will you give me a chance to love you?</h3>
+            <div class="choice-buttons-wrap">
+              <button class="choice-btn yes-btn" id="yes-btn">Yes, with all my heart ❤️</button>
+              <button class="choice-btn no-btn" id="no-btn">No</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen 3: The Celebration & Finale -->
+    <section id="finale-screen" class="screen-view hidden">
+      <div class="finale-card">
+        <div class="blooming-rose">
+          <div class="rose-petals">🌹</div>
+        </div>
+        <h1 class="finale-title" id="finale-title">You Made Me The Happiest! ✨</h1>
+        <p class="finale-message" id="finale-message">Every day with you is a gift, and this is just the beginning of our story.</p>
+        <div class="finale-hearts-burst"></div>
+        <button class="replay-btn" id="replay-btn">Replay Letter ↺</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Optional background audio element (falls back to built-in synth if not present) -->
+  <audio id="bgm-player" loop preload="auto">
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Config script containing all editable text -->
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
