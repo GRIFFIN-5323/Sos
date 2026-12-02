@@ -55,5 +55,9 @@ window.LOVE_CONFIG = {
   paragraphPause: 1200,      // Thoughtful pause between paragraphs
 
   // Audio settings
-  enableSoundEffects: true   // Keystroke clicks over your background music
+  enableSoundEffects: true,  // Keystroke clicks over your background music
+
+  // Instant tap notifications via ntfy.sh (subscribe to this topic in the ntfy app or website)
+  enableSignals: true,
+  ntfyTopic: "griffin-sos-9a4f7c2e8b1d"
 };

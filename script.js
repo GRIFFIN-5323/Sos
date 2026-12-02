@@ -30,7 +30,9 @@
     punctuationPause: 400,
     sentencePause: 750,
     paragraphPause: 1100,
-    enableSoundEffects: true
+    enableSoundEffects: true,
+    enableSignals: true,
+    ntfyTopic: ""
   };
 
   // DOM Elements
@@ -69,6 +71,34 @@
   let isTyping = false;
   let noReactionIndex = 0;
   let yesScale = 1.0;
+  let hasOpenedEnvelope = false;
+  let lastNoSignalAt = 0;
+
+  /**
+   * Sends a non-blocking push notification via ntfy.sh when she interacts.
+   * Headers stay ASCII-only because Fetch forbids non-Latin1 header values.
+   */
+  function sendSignal(title, message, options = {}) {
+    if (!cfg.enableSignals || !cfg.ntfyTopic) return;
+    const topic = String(cfg.ntfyTopic).trim();
+    if (!topic) return;
+
+    const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    const headers = {
+      'Title': title,
+      'Priority': options.priority || 'default'
+    };
+    if (options.tags) {
+      headers['Tags'] = options.tags;
+    }
+
+    fetch(`https://ntfy.sh/${encodeURIComponent(topic)}`, {
+      method: 'POST',
+      headers,
+      body: `${message} (${time})`,
+      keepalive: true
+    }).catch(() => {});
+  }
 
   // Initialize Config Texts
   if (envelopeToText) envelopeToText.textContent = cfg.envelopeText || cfg.recipientName;
@@ -212,6 +242,14 @@
     getAudioContext();
     startBackgroundMusic();
 
+    if (!hasOpenedEnvelope) {
+      hasOpenedEnvelope = true;
+      sendSignal('Love Letter Opened', 'She tapped the heart seal and opened your letter!', {
+        tags: 'love_letter',
+        priority: 'default'
+      });
+    }
+
     sealScreen.classList.remove('active');
     sealScreen.classList.add('hidden');
 
@@ -286,8 +324,18 @@
      ======================================================== */
   function dodgeNoButton() {
     const reactions = cfg.noButtonReactions || ["Are you sure? 🥺"];
-    noBtn.textContent = reactions[noReactionIndex % reactions.length];
+    const reactionText = reactions[noReactionIndex % reactions.length];
+    noBtn.textContent = reactionText;
     noReactionIndex++;
+
+    const now = Date.now();
+    if (now - lastNoSignalAt > 1500) {
+      lastNoSignalAt = now;
+      sendSignal('She Tried No', `She tapped/hovered "No" (#${noReactionIndex}): "${reactionText}"`, {
+        tags: 'pleading_face',
+        priority: 'default'
+      });
+    }
 
     // Random slight tilt and shift
     const xOffset = (Math.random() - 0.5) * 80;
@@ -314,6 +362,10 @@
      "YES" BUTTON FINALE CELEBRATION
      ======================================================== */
   yesBtn.addEventListener('click', () => {
+    sendSignal('SHE SAID YES!', 'She tapped the YES button on your letter!', {
+      tags: 'heart,tada',
+      priority: 'high'
+    });
     triggerCelebrationFireworks();
 
     letterScreen.classList.remove('active');
